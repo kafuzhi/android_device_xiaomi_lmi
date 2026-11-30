@@ -7,10 +7,6 @@
 # Inherit from sm8250-common
 include device/xiaomi/sm8250-common/BoardConfigCommon.mk
 
-# LOS24 (Android 17) workaround: Soong fsgen rejects the nested DTBO_OBJ path
-# produced by separated DTBO. Inline DTB into boot.img to bypass soong dtbo module.
-BOARD_KERNEL_SEPARATED_DTBO := false
-
 DEVICE_PATH := device/xiaomi/lmi
 
 # Display
