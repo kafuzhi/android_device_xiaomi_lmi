@@ -63,3 +63,12 @@ PRODUCT_SOONG_NAMESPACES += \
 
 # Inherit from vendor blobs
 $(call inherit-product, vendor/xiaomi/lmi/lmi-vendor.mk)
+
+# ===== 自建 OTA 源（hook 系统「更新」App）=====
+# Updater 读 lineage.updater.uri；留空则回落到 download.lineageos.org。
+# 必须 https。{device}/{type}/{incr} 会被自动替换。
+PRODUCT_SYSTEM_PROPERTIES += \
+    lineage.updater.uri=https://fuzhirom.eu.cc/api/ota/lmi
+
+# 自签 UNOFFICIAL 包想在同版本/降级时也能看到更新，可一并打开（默认不写）
+# PRODUCT_SYSTEM_PROPERTIES += lineage.updater.allow_downgrading=true
